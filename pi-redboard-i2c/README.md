@@ -17,4 +17,4 @@ Pi-RedBoard-i2c/
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](../LICENSE).

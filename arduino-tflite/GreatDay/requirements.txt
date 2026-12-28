@@ -1,7 +1,6 @@
-gast==0.2.2
-pandas
-numpy
-jupyter
-matplotlib
-tensorflow==2.0.0-rc1
-sklearn
+pandas>=2.2
+numpy>=1.26
+jupyter>=1.0
+matplotlib>=3.8
+tensorflow>=2.15
+scikit-learn>=1.4

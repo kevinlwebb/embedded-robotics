@@ -1,23 +1,34 @@
-import RPi.GPIO as gpio
-import smbus
-import time
+"""Raspberry Pi I2C controller communicating with SparkFun RedBoard (DC Motor)."""
+
 import sys
+import time
+import RPi.GPIO as gpio
+
+try:
+    import smbus2 as smbus
+except ImportError:
+    import smbus
+
 bus = smbus.SMBus(1)
 address = 0x04
-def main():
+
+
+def main() -> None:
     gpio.setmode(gpio.BCM)
     gpio.setup(17, gpio.OUT)
     status = False
-    while 1:
+    while True:
         gpio.output(17, status)
         status = not status
         bus.write_byte(address, 1 if status else 0)
-        print "Arduino answer to RPI:", bus.read_byte(address)
+        print("Arduino answer to RPI:", bus.read_byte(address))
         time.sleep(1)
-if __name__ == '__main__':
+
+
+if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print 'Interrupted'
+        print("Interrupted")
         gpio.cleanup()
         sys.exit(0)

@@ -20,4 +20,4 @@ pip install -r requirements.txt
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](../LICENSE).
